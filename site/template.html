@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Midday is the new midnight on Britain’s power grid</title>
+<meta name="description" content="From April to September 2026, Britain’s grid was quieter at midday than overnight on 88 of 183 days. In 2021 it was 5. What solar has to do with it, and what it did to the official forecast.">
+<meta name="theme-color" content="#eaf1f6">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Midday is the new midnight on Britain’s power grid">
+<meta property="og:description" content="The grid was quieter at midday than overnight on 88 of 183 days in summer 2026. In 2021 it was 5.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://nabeelyusufanalytics.shop/grid/">
+<meta property="og:image" content="https://nabeelyusufanalytics.shop/assets/og/grid.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+/* Quality line: reads like a control-room trace that a non-engineer can follow.
+   Saira Semi Condensed: drawn like instrument-panel lettering. Atkinson Hyperlegible: plain and very readable. */
+:root{
+  --bg:#eaf1f6;--panel:#ffffff;--text:#0b1c2c;--muted:#46596a;--line:#c9d6e0;--quiet:#a9bac8;--cell:#d3dee7;
+  --day:#00707e;--night:#3a3f9e;--band-day:#d5ecef;--band-night:#dfe1f4;
+  --display:"Saira Semi Condensed","Arial Narrow",sans-serif;--body:"Atkinson Hyperlegible",Verdana,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#08131d;--panel:#0f1f2d;--text:#edf4f9;--muted:#a3b6c6;--line:#2a3e50;--quiet:#5b7488;--cell:#22374a;
+  --day:#35c3d3;--night:#a0a6ff;--band-day:#0f3540;--band-night:#1d2550;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 18px/1.55 var(--body)}
+main{max-width:1120px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-right,0px)) 32px max(16px,env(safe-area-inset-left,0px))}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--day);outline-offset:3px}
+::selection{background:var(--day);color:var(--bg)}
+.back{display:inline-flex;align-items:center;min-height:44px;font-size:1rem}
+h1,h2{font-family:var(--display);font-weight:700;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.6rem,7.2vw,5.4rem);line-height:.98;letter-spacing:-.02em;max-width:15ch;margin-top:32px}
+h2{font-size:clamp(1.7rem,3.6vw,2.6rem);line-height:1.08;letter-spacing:-.01em;max-width:24ch}
+p{margin:0;max-width:64ch;text-wrap:pretty}
+.lead{font-size:clamp(1.15rem,2vw,1.4rem);line-height:1.45;margin-top:24px;max-width:52ch}
+section{margin-top:96px}
+section>p{margin-top:16px}
+.fig{margin:32px 0 0;background:var(--panel);padding:24px;border-radius:4px}
+.fig svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.fig text{font:400 14px var(--body);fill:var(--muted)}
+.fig .strong{fill:var(--text);font-weight:700}
+.fig .big{font:700 22px var(--display);fill:var(--text)}
+figcaption{margin-top:16px;font-size:1rem;color:var(--muted);max-width:70ch}
+.read{min-height:3.1em;margin:0 0 8px;font-size:1rem;max-width:none}
+.pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin-bottom:12px}
+.pick output{font:700 clamp(2.4rem,5vw,3.4rem)/1 var(--display);font-variant-numeric:tabular-nums}
+.pick label{display:flex;align-items:center;gap:16px;flex:1 1 280px;min-height:44px}
+input[type=range]{flex:1;min-width:0;height:44px;accent-color:var(--day);cursor:pointer}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.two h3{font:700 1.3rem/1.2 var(--display);margin:0 0 8px}
+.two p{font-size:1rem;color:var(--muted)}
+.gap{background:var(--text);color:var(--bg);padding:0 .18em}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:1rem}
+th,td{text-align:right;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:bottom}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+.scroll{overflow-x:auto;margin-top:16px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+details{margin-top:24px}
+.plain{margin:16px 0 0;padding:0;list-style:none;max-width:64ch;display:grid;gap:16px}
+.end{max-width:1120px;margin:96px auto 0;padding:48px 16px 56px;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px;font-size:1rem}
+.end h2{font-size:1.15rem;margin-bottom:8px}
+.end a{display:inline-flex;align-items:center;min-height:44px}
+.end p{color:var(--muted)}
+@media (max-width:720px){.fig{padding:16px 12px;margin-inline:-4px}.two,.end{grid-template-columns:minmax(0,1fr)}section{margin-top:72px}.fig text{font-size:15px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="../">&larr;&nbsp;Portfolio</a>
+<header>
+  <h1>Midday is the new midnight on Britain’s grid</h1>
+  <p class="lead">From April to September 2026, the national grid was quieter in the middle of the day than in the middle of the night on <strong class="gap">88 of 183 days</strong>. In the same months of 2021 it happened on 5.</p>
+</header>
+
+<figure class="fig" style="margin-top:48px">
+  <div class="pick"><output id="yr" for="year">2026</output><label for="year"><span>Move through the years</span><input id="year" type="range" min="2021" max="2026" step="1" value="2026"></label></div>
+  <p class="read" id="r1" aria-live="polite"></p>
+  <svg id="c1" role="img" aria-label="Average demand on the grid through the day, April to September, one line for each year from 2021 to 2026. The midday part of the line sinks every year until it falls below the overnight level in 2026."></svg>
+  <figcaption>Average demand on the national transmission grid for each half hour of the day, April to September. Faint lines are the other years. Midday means 11:00 to 16:00 and overnight means 00:00 to 06:00 throughout this page.</figcaption>
+</figure>
+
+<section>
+  <h2>It went from five days a summer to almost every other day</h2>
+  <p>Each cell is one day. A filled cell is a day when average midday demand fell below that morning’s overnight demand. Of the 88 days in 2026, 49 were weekdays, against 1 in 2021, so quiet weekends don’t explain it. The hours I picked don’t either: across 20 ways of defining midday and overnight, 2021 gives 3 to 6 days and 2026 gives 78 to 102.</p>
+  <figure class="fig">
+    <p class="read" id="r2" aria-live="polite">Point at a day to see its gap.</p>
+    <svg id="c2" role="img" aria-label="Days from April to September when midday demand was below overnight demand: 5 in 2021, 4 in 2022, 10 in 2023, 15 in 2024, 54 in 2025 and 88 in 2026."></svg>
+    <figcaption>The widest gap was Saturday 25 April 2026, when midday averaged 6,860 MW below that morning’s overnight level.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Without the growth in solar, it would have been about 6 days</h2>
+  <p>Britain didn’t stop using electricity at lunchtime. Rooftop panels and small solar farms feed local networks, so the national grid sees their output as demand that never turned up. I scaled each year’s estimated solar output back to 2021’s capacity and counted the days again.</p>
+  <figure class="fig">
+    <svg id="c4" role="img" aria-label="Days midday was below overnight. As it happened: 5, 4, 10, 15, 54 and 88 for 2021 to 2026. With solar capacity held at the 2021 level: 5, 2, 5, 2, 3 and 6."></svg>
+    <figcaption>Days from April to September when midday demand was below overnight. The second set of bars is a calculation, not a measurement: it assumes nothing else would have changed.</figcaption>
+  </figure>
+  <p style="margin-top:32px">Average midday demand fell by 6,420 MW between 2021 and 2026, and the rise in solar matches 76% of that. Most of the remainder had gone by 2022, when total midday use dropped. Since 2022, demand has fallen by 4,100 MW and solar has risen by 4,392 MW.</p>
+</section>
+
+<section>
+  <h2>The official forecast now misses by more, mostly in daylight</h2>
+  <p>The system operator publishes a demand forecast each morning for the next day. Its average midday miss grew by 42% in five years. Overnight it held steady until 2026, then got worse as well, and there’s no sun at night. Solar can’t be the whole reason for this year’s errors.</p>
+  <figure class="fig">
+    <svg id="c3" role="img" aria-label="Average size of the day-ahead forecast miss, April to September. Midday rose from 797 megawatts in 2021 to 1,134 in 2026. Overnight was 338 in 2021 and 453 in 2026."></svg>
+    <figcaption>Average gap between forecast and actual demand, in megawatts, ignoring direction. April to September.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>When the sun surprises the forecaster, so does demand. In 2026 that link got weaker</h2>
+  <p>If solar causes the misses, every extra 1 MW of unexpected sun should take about 1 MW off grid demand. From 2021 to 2024 it took off between 0.91 and 0.98 MW. In 2026 it took off 0.59.</p>
+  <figure class="fig">
+    <div class="two">
+      <div><h3>2024: close to one for one</h3><svg id="s2024" role="img" aria-label="Scatter of daily solar surprise against demand surprise in 2024, slope minus 0.95."></svg></div>
+      <div><h3>2026: a looser link</h3><svg id="s2026" role="img" aria-label="Scatter of daily solar surprise against demand surprise in 2026, slope minus 0.59."></svg></div>
+    </div>
+    <figcaption>Each dot is one day’s midday average. Right means sunnier than forecast. Down means the grid needed less power than forecast. The dashed line is an exact one-for-one trade.</figcaption>
+  </figure>
+  <p style="margin-top:32px">I don’t know why it weakened, and this data can’t say. One day isn’t to blame: without 11 June, the dot on the far left, the figure is 0.66. It matters for the fix. Correcting each forecast one for one for its solar miss would have cut the average midday miss by about 21% in 2025. In 2026 it would have helped from July to September and made April and May worse.</p>
+</section>
+
+<section>
+  <h2>A model that watches the sky beats the official forecast by 4.5%</h2>
+  <p>I trained a machine-learning model to correct the operator’s forecast using only what was known when it was published: the operator’s own solar and wind forecasts, weather forecasts at least two days old, the calendar and recent misses. It was retrained every month and scored on 2025 and 2026, days it had never seen.</p>
+  <figure class="fig">
+    <svg id="c5" role="img" aria-label="Average miss in 2025 and 2026: official forecast 715 megawatts, corrected by the model 683, same model without sun, wind and cloud 717."></svg>
+    <figcaption>Average miss over every half hour of 2025 and 2026, to 22 December. The gain is 4.5%, with a 95% range of 2.8% to 6.2%.</figcaption>
+  </figure>
+  <p style="margin-top:32px">Take away the sun, wind and cloud inputs and the whole gain disappears. That’s the best evidence here that the official misses come from the weather, and the gain is largest at summer midday, at 7.7%. The model beat the official forecast on 60% of days and in 19 of 24 months.</p>
+  <p style="margin-top:16px">It leans on the operator’s work. When I built a forecast from scratch, without theirs, it missed by 55% more than the official one.</p>
+</section>
+
+<section>
+  <h2>What I’d change on the strength of this</h2>
+  <ul class="plain">
+    <li><strong>Stop treating night as the default quiet time.</strong> Between April and September, anything flexible that is scheduled overnight because the grid is quiet should be checked against 11:00 to 16:00 first.</li>
+    <li><strong>Add a correction step to the day-ahead forecast.</strong> It needs no new data: the solar forecasts already exist and public weather forecasts fill the gaps. Run it beside the official forecast for three months before relying on it.</li>
+    <li><strong>Look into the overnight errors.</strong> They grew in 2026, and the model barely helps with them in winter.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>How it was worked out, and what it can’t tell you</h2>
+  <ul class="plain">
+    <li>Demand and forecasts are the operator’s own published figures: 100,371 half hours from 1 April 2021 to 22 December 2026. Only April to September is compared, because 2021 starts in April.</li>
+    <li>Demand is metered. Small-scale solar isn’t: the operator publishes an estimate. I compared it with Sheffield Solar’s figures and they match almost exactly, which suggests a shared source, so it doesn’t count as independent proof.</li>
+    <li>The solar forecasts used are the ones issued between 08:00 and 09:00 the day before, ahead of the demand forecast. About 1% of summer days are missing one and are left out of the solar comparison.</li>
+    <li>The model is a gradient-boosted tree. I compared four versions, chose one on 2024 alone, and report how it did on 2025 and 2026. I’d tried a simpler correction on 2026 first, which gained 1.3%. Retraining it on random 80% samples of days gave gains of 3.6% to 4.3%, and training it on scrambled days made it worse than the official forecast, as it should. It hasn’t been run live.</li>
+    <li>This is demand on the national grid, not everything the country used. It says nothing about prices, which I haven’t tested.</li>
+  </ul>
+  <details><summary>See the numbers as a table</summary><div class="scroll"><table id="tb"></table></div></details>
+  <p style="margin-top:32px;font-size:1rem;color:var(--muted)">Supported by National Energy SO Open Data. Sources: <a href="https://www.neso.energy/data-portal/day-ahead-half-hourly-demand-forecast-performance">demand forecast performance</a>, <a href="https://www.neso.energy/data-portal/historic-demand-data">historic demand</a> and <a href="https://www.neso.energy/data-portal/embedded-wind-and-solar-forecasts">embedded solar forecasts</a>. Weather forecasts: <a href="https://open-meteo.com/">Open-Meteo</a>, CC BY 4.0. Cross-check: <a href="https://www.solar.sheffield.ac.uk/pvlive/">Sheffield Solar PV_Live</a>.</p>
+</section>
+</main>
+<footer class="end">
+  <div><h2>Next project</h2><a href="../cycles/">What one rainy commuter morning costs London’s bike hire</a></div>
+  <div><h2>Portfolio</h2><a href="../">All projects</a></div>
+  <div><h2>Made by</h2><p>Nabeel Oketoba Yusuf<br>Data analyst and project manager, UK</p><a href="https://nabeelyusufanalytics.shop">nabeelyusufanalytics.shop</a></div>
+</footer>
+<script>
+const D=/*DATA*/;
+const YRS=[2021,2022,2023,2024,2025,2026],NS="http://www.w3.org/2000/svg",$=i=>document.getElementById(i),n=v=>Math.round(v).toLocaleString("en-GB");
+const el=(p,t,a={},s)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(s!=null)e.textContent=s;p.append(e);return e};
+const hhmm=i=>String(Math.floor(i/2)%24).padStart(2,"0")+(i%2?":30":":00");
+const small=()=>innerWidth<=720;
+let year=2026;
+function box(id,W,H){const s=$(id);s.replaceChildren();s.setAttribute("viewBox",`0 0 ${W} ${H}`);return s}
+function px(s,ev,W){const r=s.getBoundingClientRect();return(ev.clientX-r.left)/r.width*W}
+
+function curve(){
+  const m=small(),W=m?380:1060,H=m?340:440,L=m?4:12,R=m?66:64,T=34,B=30,s=box("c1",W,H),lo=17000,hi=33000;
+  const x=i=>L+i/47*(W-L-R),y=v=>T+(hi-v)/(hi-lo)*(H-T-B),bx=(a,b)=>[x(a-.5<0?0:a-.5),x(b+.5)];
+  for(const [a,b,c,t] of [[0,11,"--band-night","Overnight"],[22,31,"--band-day","Midday"]]){const [p,q]=bx(a,b);el(s,"rect",{x:p,y:T,width:q-p,height:H-T-B,fill:`var(${c})`});el(s,"text",{x:(p+q)/2,y:T-12,"text-anchor":"middle",class:"strong"},t)}
+  for(const g of [20000,25000,30000]){el(s,"line",{x1:L,x2:W-R,y1:y(g),y2:y(g),stroke:"var(--line)"});el(s,"text",{x:W-R+8,y:y(g)+5},g/1000+" GW")}
+  for(const h of m?[0,12,24,36]:[0,6,12,18,24,30,36,42])el(s,"text",{x:x(h),y:H-8,"text-anchor":h?"middle":"start"},hhmm(h));
+  const path=a=>a.map((v,i)=>(i?"L":"M")+x(i).toFixed(1)+" "+y(v).toFixed(1)).join("");
+  for(const q of YRS)if(q!==year)el(s,"path",{d:path(D.profile[q]),fill:"none",stroke:"var(--quiet)","stroke-width":1.5,opacity:.6});
+  const p=D.profile[year],[am,an]=D.avg[year];
+  el(s,"path",{d:path(p),fill:"none",stroke:"var(--text)","stroke-width":3.5,"stroke-linejoin":"round"});
+  for(const [a,b,v,c] of [[0,11,an,"--night"],[22,31,am,"--day"]]){const [q,r]=bx(a,b);el(s,"line",{x1:q,x2:r,y1:y(v),y2:y(v),stroke:`var(${c})`,"stroke-width":4});
+    const up=(c==="--day"&&p[26]<v+1500)||c==="--night";el(s,"text",{x:(q+r)/2,y:y(v)+(c==="--night"?(m?44:46):-20),"text-anchor":"middle",class:"big"},n(v))}
+  const cur=el(s,"line",{y1:T,y2:H-B,stroke:"var(--text)","stroke-width":1,visibility:"hidden"}),dot=el(s,"circle",{r:5,fill:"var(--text)",stroke:"var(--panel)","stroke-width":2,visibility:"hidden"});
+  const base=()=>{const g=am-an;$("r1").textContent=g<0?`In ${year}, midday averaged ${n(am)} MW and overnight ${n(an)} MW. Midday was lower by ${n(-g)} MW.`:`In ${year}, midday averaged ${n(am)} MW and overnight ${n(an)} MW. Midday was higher by ${n(g)} MW.`};base();
+  s.onpointermove=e=>{const i=Math.max(0,Math.min(47,Math.round((px(s,e,W)-L)/(W-L-R)*47)));for(const a of ["x1","x2"])cur.setAttribute(a,x(i));dot.setAttribute("cx",x(i));dot.setAttribute("cy",y(p[i]));cur.setAttribute("visibility","visible");dot.setAttribute("visibility","visible");$("r1").textContent=`${hhmm(i)} to ${hhmm(i+1)}: ${n(p[i])} MW in ${year}, against ${n(D.profile[2021][i])} MW in 2021.`};
+  s.onpointerleave=()=>{cur.setAttribute("visibility","hidden");dot.setAttribute("visibility","hidden");base()};
+}
+function strips(){
+  const m=small(),W=m?380:1060,L=m?46:60,R=m?48:120,rh=m?34:40,T=26,H=T+6*rh+4,s=box("c2",W,H),cw=(W-L-R)/183,ds=Object.keys(D.days[2021]);
+  ds.forEach((d,i)=>{if(d.endsWith("-01"))el(s,"text",{x:L+i*cw,y:14},["Apr","May","Jun","Jul","Aug","Sep"][+d.slice(0,2)-4])});
+  YRS.forEach((y,r)=>{const t=T+r*rh;el(s,"text",{x:0,y:t+rh/2+4,class:"strong"},y);
+    el(s,"rect",{x:L,y:t,width:183*cw,height:rh-8,fill:"var(--cell)"});
+    ds.forEach((d,i)=>{if(D.days[y][d]<0)el(s,"rect",{x:L+i*cw,y:t,width:Math.max(cw-(m?0:.8),1.4),height:rh-8,fill:"var(--day)"})});
+    el(s,"text",{x:W-R+12,y:t+rh/2+4,class:"big"},D.below[y][0]);if(!m&&r===5)el(s,"text",{x:W-R+44,y:t+rh/2+3},"days")});
+  const f=el(s,"rect",{width:Math.max(cw,3)+2,height:rh-4,fill:"none",stroke:"var(--text)","stroke-width":2,visibility:"hidden"});
+  s.onpointermove=e=>{const b=s.getBoundingClientRect(),i=Math.floor((px(s,e,W)-L)/cw),r=Math.floor(((e.clientY-b.top)/b.height*H-T)/rh);if(i<0||i>182||r<0||r>5)return;
+    const y=YRS[r],g=D.days[y][ds[i]],dt=new Date(Date.UTC(y,+ds[i].slice(0,2)-1,+ds[i].slice(3)));f.setAttribute("x",L+i*cw-1);f.setAttribute("y",T+r*rh-2);f.setAttribute("visibility","visible");
+    $("r2").textContent=`${dt.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"UTC"})}: midday was ${n(Math.abs(g))} MW ${g<0?"below":"above"} overnight.`};
+  s.onpointerleave=()=>{f.setAttribute("visibility","hidden");$("r2").textContent="Point at a day to see its gap."};
+}
+function misses(){
+  const m=small(),W=m?380:1060,H=m?300:340,L=m?44:64,R=m?92:150,T=30,B=34,s=box("c3",W,H),x=i=>L+14+i/5*(W-L-R-14),y=v=>T+(1200-v)/1200*(H-T-B);
+  for(const g of [0,400,800,1200]){el(s,"line",{x1:L,x2:W-R+14,y1:y(g),y2:y(g),stroke:"var(--line)"});el(s,"text",{x:L-8,y:y(g)+5,"text-anchor":"end"},n(g))}
+  YRS.forEach((q,i)=>el(s,"text",{x:x(i),y:H-8,"text-anchor":"middle"},q));
+  [["Midday",0,"--day"],["Overnight",1,"--night"]].forEach(([t,k,c])=>{const v=YRS.map(q=>D.mae[q][k]);
+    el(s,"path",{d:v.map((a,i)=>(i?"L":"M")+x(i)+" "+y(a)).join(""),fill:"none",stroke:`var(${c})`,"stroke-width":3});
+    v.forEach((a,i)=>{const o=el(s,"circle",{cx:x(i),cy:y(a),r:5,fill:`var(${c})`,stroke:"var(--panel)","stroke-width":2});el(o,"title",{},`${t}, ${YRS[i]}: ${n(a)} MW`)});
+    el(s,"text",{x:x(0),y:y(v[0])-(k?14:-26),"text-anchor":"middle",class:"strong"},n(v[0]));
+    el(s,"text",{x:x(5)+14,y:y(v[5])-2,class:"strong"},t);el(s,"text",{x:x(5)+14,y:y(v[5])+18,class:"strong"},n(v[5]))});
+}
+function solarless(){
+  const m=small(),W=m?380:1060,H=m?300:340,T=44,B=34,s=box("c4",W,H),gw=W/6,bw=Math.min(m?24:54,gw/2-3),y=v=>T+(100-v)/100*(H-T-B);
+  let kx=0;for(const [t,c] of [["As it happened","--day"],["Solar at 2021 capacity","--quiet"]]){el(s,"rect",{x:kx,y:4,width:14,height:14,fill:`var(${c})`});el(s,"text",{x:kx+22,y:16},t);kx+=m?150:170}
+  el(s,"line",{x1:0,x2:W,y1:y(0),y2:y(0),stroke:"var(--line)"});
+  YRS.forEach((q,i)=>{const c=gw*(i+.5);[[D.below[q][0],-bw-1,"--day"],[D.stress.no_growth[q],1,"--quiet"]].forEach(([v,o,f])=>{el(s,"rect",{x:c+o,y:y(v),width:bw,height:y(0)-y(v),fill:`var(${f})`});el(s,"text",{x:c+o+bw/2,y:y(v)-7,"text-anchor":"middle",class:"strong"},v)});el(s,"text",{x:c,y:H-8,"text-anchor":"middle"},q)});
+}
+function model(){
+  const m=small(),W=m?380:1060,rh=m?74:62,R=[["Official forecast",D.model.mae.official,"--quiet"],["Corrected by the model",D.model.mae[D.model.pick],"--day"],["Same model without sun, wind and cloud",D.model.mae.correct_no_sun,"--quiet"]],H=rh*3,s=box("c5",W,H),x=v=>v/800*(W-(m?0:20));
+  R.forEach(([t,v,c],i)=>{const y=i*rh;el(s,"text",{x:0,y:y+16,class:i===1?"strong":""},t);el(s,"rect",{x:0,y:y+26,width:x(v),height:m?26:22,fill:`var(${c})`});el(s,"text",{x:x(v)+8,y:y+(m?46:44),class:"big"},n(v))});
+}
+function scatter(q){
+  const m=small(),W=m?360:500,H=m?330:400,L=8,R=8,T=12,B=30,s=box("s"+q,W,H),M=1.04*Math.max(...[2024,2026].flatMap(z=>D.scatter[z].flat().map(Math.abs))),x=v=>L+(v+M)/(2*M)*(W-L-R),y=v=>T+(M-v)/(2*M)*(H-T-B);
+  el(s,"line",{x1:x(0),x2:x(0),y1:T,y2:H-B,stroke:"var(--line)"});el(s,"line",{x1:L,x2:W-R,y1:y(0),y2:y(0),stroke:"var(--line)"});
+  el(s,"line",{x1:x(-.9*M),x2:x(.9*M),y1:y(.9*M),y2:y(-.9*M),stroke:"var(--muted)","stroke-dasharray":"5 6","stroke-width":1.5});
+  for(const [a,b] of D.scatter[q]){const o=el(s,"circle",{cx:x(a),cy:y(b),r:4.5,fill:"var(--day)","fill-opacity":.55,stroke:"var(--panel)","stroke-width":1});el(o,"title",{},`Solar ${a>=0?"+":"−"}${n(Math.abs(a))} MW, demand ${b>=0?"+":"−"}${n(Math.abs(b))} MW against forecast`)}
+  const [k,c]=D.slope[q],xs=D.scatter[q].map(p=>p[0]),a=Math.min(...xs),b=Math.max(...xs);
+  el(s,"line",{x1:x(a),x2:x(b),y1:y(k*a+c),y2:y(k*b+c),stroke:"var(--text)","stroke-width":3});
+  el(s,"text",{x:W-R,y:H-8,"text-anchor":"end"},"Sunnier than forecast →");el(s,"text",{x:L,y:H-8},"← Duller");
+  el(s,"text",{x:W-R,y:T+16,"text-anchor":"end",class:"strong"},`${Math.abs(k).toFixed(2)} MW less per 1 MW of sun`);
+}
+function table(){
+  const h=["April to September","Midday demand, MW","Overnight demand, MW","Days midday was lower","Small-scale solar at midday, MW (estimate)","Midday forecast miss, MW","Overnight forecast miss, MW"],t=$("tb");
+  const tr=(c,g)=>{const r=document.createElement("tr");c.forEach((v,i)=>{const d=document.createElement(g||!i?"th":"td");d.scope=g?"col":"row";if(!g&&i)d.removeAttribute("scope");d.textContent=v;r.append(d)});return r};
+  t.append(tr(h,1),...YRS.map(y=>tr([y,n(D.avg[y][0]),n(D.avg[y][1]),D.below[y][0],n(D.solar[y]),n(D.mae[y][0]),n(D.mae[y][1])])));
+}
+const draw=()=>{curve();strips();solarless();misses();model();scatter(2024);scatter(2026)};
+$("year").addEventListener("input",e=>{year=+e.target.value;$("yr").textContent=year;curve()});
+let w=small();addEventListener("resize",()=>{if(small()!==w){w=small();draw()}});
+draw();table();
+</script>
+</body>
+</html>
